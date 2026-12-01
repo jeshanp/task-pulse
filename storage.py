@@ -34,7 +34,9 @@ def add_task(title: str, path: Path = DEFAULT_STORE) -> dict:
 
 def list_tasks(show_all: bool = True, path: Path = DEFAULT_STORE) -> list[dict]:
     tasks = load_tasks(path)
-    return tasks if show_all else [t for t in tasks if not t.get("done")]
+    if show_all:
+        return tasks
+    return [t for t in tasks if not t.get("done")]
 
 
 def complete_task(task_id: int, path: Path = DEFAULT_STORE) -> bool:
